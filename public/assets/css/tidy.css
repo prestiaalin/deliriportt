@@ -1,0 +1,134 @@
+/* =====================================================================
+   DELIRIPORT — Perapihan tata letak (hanya tampilan)
+   Dimuat paling akhir. Merapikan bar filter, tabel, kartu, dashboard, dan sidebar.
+   Tidak mengubah logika, database, atau fungsi apa pun.
+   ===================================================================== */
+
+/* ---------- Bar filter (dipakai di Logbook, Dokumentasi, Monitoring, Laporan, Akun Petugas) ---------- */
+.filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+    gap: .9rem 1rem;
+    align-items: end;
+}
+.filter-bar > * { min-width: 0; }
+.filter-bar .fb-search { grid-column: span 2; }
+.filter-bar .fb-wide   { grid-column: span 2; }
+.filter-bar .fb-inline { align-items: center; }
+
+.filter-bar .form-label {
+    display: block; margin: 0 0 .4rem; font-size: .78rem; font-weight: 600;
+    letter-spacing: .01em; color: #44566f; line-height: 1.2;
+}
+.filter-bar .form-control,
+.filter-bar .form-select,
+.filter-bar .input-group-text {
+    height: 42px; min-height: 42px; padding-top: 0; padding-bottom: 0; font-size: .9rem; line-height: 1.2;
+}
+.filter-bar .form-select { padding-right: 2.5rem; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.filter-bar .form-control { min-width: 0; text-overflow: ellipsis; }
+.filter-bar input[type="date"] { padding-right: .7rem; }
+.filter-bar input[type="date"]::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; margin-left: .25rem; }
+.filter-bar input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: .9; }
+.filter-bar .input-group { flex-wrap: nowrap; }
+.filter-bar .input-group > .input-group-text { width: 44px; justify-content: center; padding-inline: 0; }
+.filter-bar .input-group > :first-child { border-top-left-radius: .6rem !important; border-bottom-left-radius: .6rem !important; }
+.filter-bar .input-group > :last-child  { border-top-right-radius: .6rem !important; border-bottom-right-radius: .6rem !important; }
+.filter-bar .input-group > .form-control { border-left: 0; }
+
+/* Tombol aksi: tinggi sama dengan kolom isian, tidak pernah terpotong */
+.filter-bar .fb-actions { display: flex; align-items: center; gap: .5rem; }
+.filter-bar .fb-actions .btn { height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.1rem; white-space: nowrap; }
+.filter-bar .fb-actions .btn-primary { flex: 1 1 auto; }
+.filter-bar .fb-actions .btn-light { flex: 0 0 42px; width: 42px; padding: 0; }
+
+/* Baris bawah bar filter (halaman Laporan) */
+.filter-bar .fb-foot {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .75rem 1.25rem; padding-top: 1rem; margin-top: .15rem; border-top: 1px dashed var(--dp-border);
+}
+.filter-bar .fb-foot .btn { height: 42px; display: inline-flex; align-items: center; }
+.filter-bar .fb-foot .btn-sm { height: 34px; }
+.filter-bar .fb-foot .form-check { margin: 0; display: flex; align-items: center; gap: .5rem; padding: 0; min-height: 0; }
+.filter-bar .fb-foot .form-check-input { margin: 0; float: none; }
+
+/* Bar filter di header kartu tabel (Akun Petugas) */
+.card-header .filter-bar { align-items: center; }
+
+@media (max-width: 767.98px) {
+    .filter-bar { grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .filter-bar .fb-search, .filter-bar .fb-wide, .filter-bar .fb-actions, .filter-bar .fb-foot { grid-column: 1 / -1; }
+    .filter-bar .form-control, .filter-bar .form-select, .filter-bar .input-group-text { font-size: 16px; } /* cegah zoom otomatis di iOS */
+    .filter-bar .fb-foot { flex-direction: column; align-items: stretch; }
+    .filter-bar .fb-foot > div:last-child { justify-content: space-between; }
+}
+@media (max-width: 399.98px) {
+    .filter-bar { grid-template-columns: 1fr; }
+}
+
+/* ---------- Kolom isian & formulir umum ---------- */
+.form-select { padding-right: 2.5rem; text-overflow: ellipsis; }
+.form-text { font-size: .78rem; }
+.card-footer { padding: .9rem 1.25rem; }
+
+/* ---------- Kartu ---------- */
+.card-header { min-height: 58px; }
+.card-header.d-flex { align-items: center; gap: .75rem; }
+.card-header h5, .card-header h6 { display: flex; align-items: center; font-size: .95rem; line-height: 1.3; }
+.card-header h6 > i { flex-shrink: 0; }
+.card-header form { width: 100%; }
+
+/* ---------- Tabel ---------- */
+.table > :not(caption) > * > *:first-child { padding-left: 1.25rem; }
+.table > :not(caption) > * > *:last-child  { padding-right: 1.25rem; }
+.table > tbody td { line-height: 1.45; }
+.table td.text-end, .table th.text-end { white-space: nowrap; }
+.table td.text-end form { display: inline-block; margin: 0; }
+.table td.text-end > * + * { margin-left: .2rem; }
+.table td .btn-icon, .table td .btn-sm { vertical-align: middle; }
+.table .code-pill { display: inline-block; }
+.table-responsive { scrollbar-width: thin; }
+.pagination { flex-wrap: wrap; justify-content: center; gap: .15rem; }
+.pagination .page-link { border-radius: .5rem !important; min-width: 2.2rem; text-align: center; }
+
+/* ---------- Dashboard ---------- */
+.stat-card { height: 100%; }
+.stat-card .card-body { min-height: 112px; }
+.stat-card .stat-label { line-height: 1.25; }
+.stat-card .stat-value { font-variant-numeric: tabular-nums; }
+.stat-card .stat-note { line-height: 1.35; }
+.stat-card .stat-icon { flex-shrink: 0; }
+.welcome-card .card-body { gap: 1.25rem 1.75rem !important; }
+.welcome-card h4 { line-height: 1.25; overflow-wrap: anywhere; }
+.welcome-card .chip { max-width: 100%; }
+.timeline li { padding-bottom: 1.1rem; }
+.timeline .fw-semibold { line-height: 1.4; overflow-wrap: anywhere; }
+@media (max-width: 767.98px) {
+    .welcome-card .card-body { flex-direction: column; align-items: flex-start !important; }
+    .welcome-card .card-body > .d-flex.flex-wrap.gap-2:last-child { width: 100%; }
+    .welcome-card .card-body > .d-flex.flex-wrap.gap-2:last-child .btn { flex: 1 1 auto; }
+}
+
+/* ---------- Judul halaman & konten ---------- */
+.dp-content { width: 100%; max-width: 1640px; margin-inline: auto; }
+.dp-content > .d-flex.flex-wrap.justify-content-between { row-gap: .75rem; }
+.dp-content > .d-flex.flex-wrap.justify-content-between h5 { line-height: 1.25; }
+.dp-topbar { min-height: 64px; }
+.alert { line-height: 1.45; }
+.empty-state { padding: 2.25rem 1rem; }
+.badge-status { line-height: 1.2; white-space: nowrap; }
+
+/* ---------- Sidebar: teks menu tidak terpotong / terbelah ---------- */
+.dp-sidebar .nav-link { font-size: .9rem; gap: .7rem; white-space: nowrap; line-height: 1.25; }
+.dp-sidebar .nav-link .badge { flex-shrink: 0; margin-left: auto; }
+.dp-sidebar .nav-link i { flex-shrink: 0; }
+.dp-sidebar .sidebar-foot { font-size: .74rem; }
+
+
+/* ---------- Merek AeroTrack (sidebar) ---------- */
+.dp-sidebar .brand-text strong span { color: #e0c27a; }
+
+/* ---------- Tema gelap ---------- */
+html[data-bs-theme="dark"] .filter-bar .form-label { color: #b9c6d8; }
+html[data-bs-theme="dark"] .filter-bar .fb-foot { border-top-color: var(--dp-border); }
+html[data-bs-theme="dark"] .filter-bar input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.85); }

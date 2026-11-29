@@ -1,0 +1,408 @@
+/* =====================================================================
+   Deliriport — Halaman Autentikasi (login & registrasi)
+   Desktop  : panel identitas sticky di kiri, form + informasi akses di kanan
+   Mobile   : panel identitas ringkas di atas, kartu form menumpuk di bawahnya
+   Dimuat SETELAH deliriport.css (memakai variabel --dp-* yang sama).
+   ===================================================================== */
+
+.lg-body { background: #f4f7fb; -webkit-font-smoothing: antialiased; }
+.lg-wrap { display: flex; min-height: 100vh; min-height: 100svh; }
+
+/* Keadaan awal animasi — hanya bila JS aktif (auth.js mencabut class .js bila library gagal dimuat) */
+.js [data-m] { opacity: 0; }
+.js .lg-subtitle { opacity: 0; }
+
+/* ---------------------------------------------------------------------
+   PANEL KIRI
+   --------------------------------------------------------------------- */
+.lg-hero {
+    flex: 0 0 50%;
+    max-width: 50%;
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    align-self: flex-start;
+    overflow: hidden;
+    color: #d5e2f3;
+    background:
+        radial-gradient(900px 500px at 15% -10%, rgba(47,128,201,.28), transparent 60%),
+        linear-gradient(165deg, #123a6b 0%, #0d2d54 45%, #0a2140 100%);
+}
+.lg-hero::before, .lg-hero::after {
+    content: ""; position: absolute; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.06); pointer-events: none;
+}
+.lg-hero::before { width: 560px; height: 560px; right: -190px; top: -170px; }
+.lg-hero::after  { width: 400px; height: 400px; right: -100px; top: -80px; }
+
+.lg-hero-inner {
+    position: relative; z-index: 1;
+    height: 100%;
+    display: flex; flex-direction: column;
+    padding: 2.5rem clamp(2rem, 4.5vw, 4rem) 2rem;
+}
+.lg-plane {
+    position: absolute; right: -50px; bottom: -50px; z-index: 0;
+    font-size: 18rem; line-height: 1; color: rgba(255,255,255,.04);
+    transform: rotate(-20deg); pointer-events: none;
+}
+
+.lg-pill {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .38rem .85rem; border-radius: 2rem;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    font-size: .76rem; font-weight: 600; letter-spacing: .02em; color: #fff;
+}
+.lg-dot { width: 7px; height: 7px; border-radius: 50%; background: #5fe3a1; box-shadow: 0 0 0 3px rgba(95,227,161,.2); }
+
+.lg-brand { display: flex; align-items: center; gap: .9rem; margin-top: 1.75rem; }
+.lg-brand-ic {
+    width: 50px; height: 50px; border-radius: .85rem; display: grid; place-items: center;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    font-size: 1.5rem; color: #fff; flex-shrink: 0;
+}
+.lg-brand small { display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #9fb8d6; font-weight: 600; }
+.lg-brand strong { display: block; color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+
+.lg-title {
+    margin: clamp(1.5rem, 5vh, 2.6rem) 0 0;
+    max-width: 580px;
+    color: #fff; font-weight: 700; letter-spacing: -.015em; line-height: 1.22;
+    font-size: clamp(1.85rem, 2.7vw, 2.65rem);
+}
+.lg-title .acc { color: #e0c27a; }
+/* kata hasil pemecahan oleh auth.js */
+.lg-w  { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.lg-wi { display: inline-block; will-change: transform, opacity; }
+
+.lg-rule { display: block; width: 46px; height: 3px; border-radius: 2px; background: #c9a14a; margin: 1.35rem 0 1.1rem; }
+.lg-lead { max-width: 500px; margin: 0; font-size: .98rem; line-height: 1.7; color: #b9cce4; }
+
+.lg-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; margin-top: auto; padding-top: 1.75rem; max-width: 540px; }
+.lg-stat {
+    padding: .95rem 1rem; border-radius: .85rem;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.11);
+    backdrop-filter: blur(4px); cursor: default;
+}
+.lg-stat strong { display: block; color: #fff; font-size: 1.5rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.lg-stat span { display: block; margin-top: .2rem; font-size: .74rem; color: #9fb8d6; }
+
+.lg-copy { margin-top: 1.4rem; font-size: .72rem; line-height: 1.5; color: #7f9bbd; max-width: 540px; }
+
+/* ---------------------------------------------------------------------
+   PANEL KANAN
+   --------------------------------------------------------------------- */
+.lg-main { flex: 1 1 50%; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: #f4f7fb; }
+
+.lg-stage {
+    flex: 1 0 auto;
+    display: grid; place-items: center;
+    padding: 2.5rem 1.5rem;
+}
+.lg-card {
+    width: 100%; max-width: 440px;
+    background: #fff;
+    border: 1px solid var(--dp-border);
+    border-radius: 1.1rem;
+    padding: 2.25rem 2.25rem 2rem;
+    box-shadow: 0 1px 2px rgba(15,47,87,.04), 0 18px 44px -12px rgba(15,47,87,.14);
+}
+.lg-card-head { margin-bottom: 1.6rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--dp-border); }
+.lg-logo { display: block; height: 38px; width: auto; max-width: 100%; }
+
+.lg-heading h2, .lg-card > h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 .4rem; color: var(--dp-navy-900); }
+.lg-heading p, .lg-card > p.text-muted { font-size: .92rem; line-height: 1.6; color: var(--dp-muted) !important; margin-bottom: 1.4rem; }
+
+/* alert di dalam kartu */
+.lg-card .alert { font-size: .88rem; padding: .7rem .9rem; margin-bottom: 1.2rem; }
+
+/* ---- Form ---- */
+.lg-card .form-label { font-size: .82rem; font-weight: 600; color: #34465f; margin-bottom: .4rem; }
+.lg-card .input-group { border-radius: .6rem; transition: box-shadow .15s ease; }
+.lg-card .input-group:focus-within { box-shadow: 0 0 0 .22rem rgba(47,128,201,.16); }
+.lg-card .input-group-text,
+.lg-card .form-control {
+    background: #f8fafc; border: 1px solid #d5dfeb; min-height: 48px; font-size: .95rem;
+}
+.lg-card .input-group-text { color: #7a8ba1; padding-inline: .9rem; }
+.lg-card .form-control { color: var(--dp-ink); padding-block: .6rem; box-shadow: none !important; }
+.lg-card .form-control::placeholder { color: #9aa9bc; }
+.lg-card .form-control:focus { background: #fff; }
+.lg-card .input-group:focus-within .input-group-text,
+.lg-card .input-group:focus-within .form-control { border-color: var(--dp-blue); background: #fff; }
+.lg-card .form-control.is-invalid { border-color: #d9534f; background-image: none; }
+.lg-card .form-control.is-invalid ~ .input-group-text { border-color: #d9534f; }
+.lg-card .input-group > :first-child { border-top-left-radius: .6rem !important; border-bottom-left-radius: .6rem !important; }
+.lg-card .input-group > :last-child  { border-top-right-radius: .6rem !important; border-bottom-right-radius: .6rem !important; }
+.lg-eye { cursor: pointer; transition: color .15s ease; }
+.lg-eye:hover { color: var(--dp-navy); }
+/* hilangkan warna biru autofill browser agar tetap rapi */
+.lg-card .form-control:-webkit-autofill,
+.lg-card .form-control:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+    -webkit-text-fill-color: var(--dp-ink) !important;
+}
+
+.lg-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.1rem 0 1.5rem; font-size: .88rem; }
+.lg-row .form-check { margin: 0; display: flex; align-items: center; gap: .5rem; padding: 0; min-height: 0; }
+.lg-row .form-check-input { margin: 0; float: none; width: 1.1rem; height: 1.1rem; border-color: #b8c6d8; cursor: pointer; }
+.lg-row .form-check-input:checked { background-color: var(--dp-navy); border-color: var(--dp-navy); }
+.lg-row .form-check-label { color: #34465f; cursor: pointer; }
+.lg-link { color: #164b8a; font-weight: 600; text-decoration: none; }
+.lg-link:hover { color: var(--dp-navy-900); text-decoration: underline; text-underline-offset: 3px; }
+
+.lg-card .btn-login {
+    min-height: 50px; padding: .75rem 1rem; border-radius: .65rem;
+    font-size: .98rem; font-weight: 600; letter-spacing: .01em;
+    box-shadow: 0 8px 18px -6px rgba(15,47,87,.4);
+}
+.lg-card .btn-login:disabled { opacity: .85; }
+.lg-register { text-align: center; font-size: .88rem; color: var(--dp-muted); margin: 1.5rem 0 0; }
+
+.lg-foot { margin-top: auto; padding: 1.25rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom)); text-align: center; font-size: .75rem; color: #8a99ad; border-top: 1px solid var(--dp-border); }
+
+/* Layar pendek (laptop kecil): rapatkan panel kiri agar tidak terpotong */
+@media (min-width: 992px) and (max-height: 720px) {
+    .lg-hero-inner { padding-top: 1.75rem; padding-bottom: 1.25rem; }
+    .lg-brand { margin-top: 1.1rem; }
+    .lg-title { margin-top: 1.2rem; }
+    .lg-lead { font-size: .92rem; line-height: 1.6; }
+    .lg-stats { padding-top: 1rem; }
+    .lg-stat { padding: .75rem .9rem; }
+    .lg-copy { margin-top: .9rem; }
+}
+
+/* ---------------------------------------------------------------------
+   TABLET & MOBILE  (< 992px)
+   --------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .lg-wrap { flex-direction: column; }
+
+    .lg-hero { position: relative; flex: none; max-width: none; height: auto; align-self: auto; }
+    .lg-hero::before { width: 360px; height: 360px; right: -150px; top: -150px; }
+    .lg-hero::after  { width: 250px; height: 250px; right: -80px; top: -90px; }
+    .lg-hero-inner { height: auto; padding: calc(1.5rem + env(safe-area-inset-top)) 1.5rem 4.25rem; }
+    .lg-plane { font-size: 10rem; right: -30px; bottom: -20px; }
+
+    .lg-brand { margin-top: 1.25rem; }
+    .lg-title { margin-top: 1.4rem; font-size: clamp(1.5rem, 5.6vw, 2.1rem); max-width: 520px; }
+    .lg-rule { margin: 1rem 0 0; }
+    .lg-lead { display: none; }
+    .lg-stats { margin-top: 1.5rem; padding-top: 0; gap: .6rem; max-width: none; }
+    .lg-stat { padding: .7rem .75rem; backdrop-filter: none; }
+    .lg-stat strong { font-size: 1.2rem; }
+    .lg-stat span { font-size: .68rem; }
+    .lg-copy { display: none; }
+
+    .lg-main { flex: 1 0 auto; }
+    .lg-stage { place-items: start center; padding: 0 1rem 1.5rem; }
+    .lg-card { margin-top: -2.75rem; position: relative; z-index: 2; padding: 1.75rem 1.4rem 1.6rem; border-radius: 1.25rem; box-shadow: 0 -2px 0 rgba(255,255,255,.4), 0 20px 40px -14px rgba(15,47,87,.25); }
+    .lg-card-head { margin-bottom: 1.25rem; padding-bottom: 1rem; }
+    .lg-logo { height: 34px; }
+    .lg-heading h2 { font-size: 1.35rem; }
+
+}
+
+@media (max-width: 575.98px) {
+    /* 16px mencegah iOS Safari melakukan zoom otomatis saat input difokuskan */
+    .lg-card .form-control, .lg-card .input-group-text { font-size: 16px; min-height: 50px; }
+    .lg-card .btn-login { min-height: 52px; }
+    .lg-row { flex-wrap: wrap; row-gap: .6rem; }
+    .lg-stat strong { font-size: 1.1rem; }
+    .lg-pill { font-size: .72rem; }
+}
+
+@media (max-width: 359.98px) {
+    .lg-stats { grid-template-columns: 1fr 1fr 1fr; gap: .4rem; }
+    .lg-stat { padding: .6rem .5rem; }
+    .lg-card { padding-inline: 1.1rem; }
+}
+
+/* Halaman registrasi: form lebih lebar */
+.lg-card:has(form .row) { max-width: 560px; }
+@media (min-width: 992px) { .lg-card:has(form .row) { padding: 2rem 2.25rem; } }
+
+
+/* =====================================================================
+   MODERN PREMIUM — efek visual halaman login (hanya tampilan)
+   ===================================================================== */
+:root { --lg-ease: cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- Animasi dasar ---------- */
+@keyframes lgRise  { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes lgFloat { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(18px, -26px, 0) scale(1.08); } }
+@keyframes lgBob   { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@keyframes lgFly   { 0% { left: 104%; opacity: 0; } 10% { opacity: 1; } 88% { opacity: 1; } 100% { left: -14%; opacity: 0; } }
+@keyframes lgPlaneDrift { from { transform: rotate(-20deg) translate3d(0, 0, 0); } to { transform: rotate(-17deg) translate3d(-14px, -18px, 0); } }
+
+/* ---------- Panel kiri: elemen melayang ---------- */
+.lg-orb { position: absolute; border-radius: 50%; filter: blur(46px); pointer-events: none; z-index: 0; animation: lgFloat 13s ease-in-out infinite alternate; }
+.lg-orb.o1 { width: 300px; height: 300px; left: -90px; top: 28%; background: radial-gradient(circle, rgba(47,128,201,.55), transparent 70%); }
+.lg-orb.o2 { width: 220px; height: 220px; right: 8%; top: 12%; background: radial-gradient(circle, rgba(124,196,255,.34), transparent 70%); animation-duration: 16s; animation-delay: -5s; }
+.lg-orb.o3 { width: 200px; height: 200px; right: 22%; bottom: 8%; background: radial-gradient(circle, rgba(201,161,74,.28), transparent 70%); animation-duration: 18s; animation-delay: -9s; }
+.lg-plane { animation: lgPlaneDrift 14s ease-in-out infinite alternate; }
+
+/* Masuk bertahap saat halaman dibuka */
+.lg-topline  { animation: lgRise .8s var(--lg-ease) .05s backwards; }
+.lg-brand    { animation: lgRise .8s var(--lg-ease) .16s backwards; }
+.lg-title    { animation: lgRise 1s  var(--lg-ease) .3s  backwards; }
+.lg-rule     { animation: lgRise .8s var(--lg-ease) .62s backwards; }
+.lg-lead     { animation: lgRise .8s var(--lg-ease) .72s backwards; }
+.lg-copy     { animation: lgRise .8s var(--lg-ease) 1.05s backwards; }
+
+/* Glass pada pil, ikon merek, dan kartu statistik */
+.lg-pill { background: rgba(255,255,255,.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 16px -8px rgba(0,0,0,.4); }
+.lg-brand-ic { background: rgba(255,255,255,.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 24px -10px rgba(0,0,0,.5); transition: transform .3s var(--lg-ease); }
+.lg-brand:hover .lg-brand-ic { transform: rotate(-8deg) scale(1.05); }
+.lg-stat { background: rgba(255,255,255,.07); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgba(255,255,255,.13); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 14px 30px -14px rgba(0,0,0,.55); transition: box-shadow .3s ease, border-color .3s ease; }
+.lg-stat:hover { border-color: rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 20px 36px -14px rgba(0,0,0,.6); }
+
+/* ---------- Nama sistem: AeroTrack ---------- */
+.lg-brand { gap: 1rem; }
+.lg-brand-text { flex-shrink: 0; }
+.lg-title { margin: clamp(1.4rem, 4.5vh, 2.4rem) 0 0; max-width: none; font-size: clamp(2.8rem, 4.6vw, 4.2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+.lg-title .lg-t1 { color: #fff; }
+.lg-title .lg-t2 { background: linear-gradient(120deg, #f2d98c 0%, #e0c27a 45%, #c9a14a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.lg-subtitle { margin: .75rem 0 0; font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 500; letter-spacing: .04em; color: #cfe0f5; }
+.lg-rule { margin: 1.3rem 0 1.1rem; }
+
+/* ---------- Pesawat melintas (kanan ke kiri) ---------- */
+.lg-flight { position: relative; flex: 1 1 auto; min-width: 56px; max-width: 380px; height: 40px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+.lg-route { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed rgba(255,255,255,.24); }
+.lg-jet { position: absolute; top: 50%; left: 104%; width: 24px; height: 24px; margin-top: -12px; display: block; animation: lgFly 9s linear infinite; will-change: left; }
+.lg-jet i { display: block; font-size: 1.35rem; line-height: 24px; text-align: center; color: #fff; transform: rotate(-90deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); animation: lgBob 2.6s ease-in-out infinite alternate; }
+.lg-jet::after { content: ""; position: absolute; left: 70%; top: 50%; width: 86px; height: 2px; margin-top: -1px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,255,255,.6), rgba(255,255,255,0)); }
+
+/* ---------- Panel kanan: latar lembut + kartu kaca ---------- */
+.lg-main { position: relative; overflow: hidden;
+    background: radial-gradient(640px 420px at 92% -4%, rgba(47,128,201,.13), transparent 70%), radial-gradient(520px 380px at -6% 104%, rgba(201,161,74,.12), transparent 70%), #f4f7fb; }
+.lg-blob { position: absolute; border-radius: 50%; filter: blur(54px); pointer-events: none; z-index: 0; animation: lgFloat 15s ease-in-out infinite alternate; }
+.lg-blob.b1 { width: 260px; height: 260px; right: -60px; top: 14%; background: radial-gradient(circle, rgba(47,128,201,.22), transparent 70%); }
+.lg-blob.b2 { width: 220px; height: 220px; left: -50px; bottom: 18%; background: radial-gradient(circle, rgba(201,161,74,.22), transparent 70%); animation-delay: -7s; }
+.lg-stage, .lg-foot { position: relative; z-index: 1; }
+
+.lg-card { background: rgba(255,255,255,.8); backdrop-filter: blur(20px) saturate(1.35); -webkit-backdrop-filter: blur(20px) saturate(1.35);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 1px 1px rgba(15,47,87,.04), 0 2px 4px rgba(15,47,87,.04), 0 14px 26px -10px rgba(15,47,87,.12), 0 38px 70px -28px rgba(15,47,87,.22);
+    transition: box-shadow .4s ease; }
+.lg-card:hover { box-shadow: 0 1px 1px rgba(15,47,87,.04), 0 4px 8px rgba(15,47,87,.05), 0 18px 32px -10px rgba(15,47,87,.15), 0 44px 80px -28px rgba(15,47,87,.26); }
+
+/* Transisi halus pada form */
+.lg-card .input-group-text, .lg-card .form-control { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.lg-card .input-group:hover .input-group-text, .lg-card .input-group:hover .form-control { border-color: #b9c8dc; }
+.lg-card .input-group:focus-within .input-group-text, .lg-card .input-group:focus-within .form-control { border-color: var(--dp-blue); }
+.lg-link { transition: color .2s ease; }
+
+/* Tombol Masuk: terangkat + kilau saat disorot */
+.lg-card .btn-login { position: relative; overflow: hidden; transition: transform .25s var(--lg-ease), box-shadow .25s ease, background-color .2s ease; }
+.lg-card .btn-login::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-130%); transition: transform .8s ease; pointer-events: none; }
+.lg-card .btn-login:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 28px -10px rgba(15,47,87,.55); }
+.lg-card .btn-login:hover:not(:disabled)::after { transform: translateX(130%); }
+.lg-card .btn-login:active:not(:disabled) { transform: translateY(0); box-shadow: 0 8px 16px -8px rgba(15,47,87,.45); }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 991.98px) {
+    .lg-title { font-size: clamp(2.3rem, 9.5vw, 3.2rem); margin-top: 1.3rem; }
+    .lg-subtitle { font-size: 1rem; margin-top: .55rem; }
+    .lg-rule { margin: 1rem 0 0; }
+    .lg-orb.o1 { width: 220px; height: 220px; }
+    .lg-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.96); }
+}
+@media (max-width: 575.98px) {
+    .lg-brand { gap: .75rem; }
+    .lg-flight { min-width: 40px; height: 34px; }
+    .lg-jet::after { width: 56px; }
+}
+
+/* ---------- Hormati preferensi "kurangi gerakan" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .lg-orb, .lg-blob, .lg-plane, .lg-jet, .lg-jet i,
+    .lg-topline, .lg-brand, .lg-title, .lg-rule, .lg-lead, .lg-copy { animation: none !important; }
+    .lg-jet { left: 40%; }
+    .lg-card .btn-login, .lg-card .btn-login::after, .lg-brand-ic { transition: none; }
+}
+
+
+/* =====================================================================
+   PERAPIHAN TAMPILAN MOBILE & TABLET (< 992px)
+   - Kartu form tidak lagi terpotong oleh panel biru
+   - Panel atas dibuat ringkas agar form langsung terlihat tanpa scroll
+   - Ukuran, jarak, dan area sentuh disesuaikan untuk layar kecil
+   ===================================================================== */
+@media (max-width: 991.98px) {
+    .lg-wrap { overflow-x: clip; }
+
+    /* Penyebab kartu terpotong: overflow:hidden pada panel kanan. Cukup potong sisi horizontal saja. */
+    .lg-main { overflow: visible; overflow-x: clip; }
+
+    /* ---- Panel atas ringkas ---- */
+    .lg-hero-inner { padding: calc(1.15rem + env(safe-area-inset-top)) 1.25rem 3.6rem; }
+    .lg-hero::before { width: 300px; height: 300px; right: -130px; top: -140px; }
+    .lg-hero::after  { width: 210px; height: 210px; right: -70px; top: -80px; }
+    .lg-orb.o1 { width: 180px; height: 180px; top: 20%; }
+    .lg-orb.o3 { display: none; }
+    .lg-plane { font-size: 8rem; right: -22px; bottom: -16px; opacity: .75; }
+
+    .lg-brand { margin-top: .85rem; gap: .75rem; }
+    .lg-brand-ic { width: 42px; height: 42px; border-radius: .75rem; font-size: 1.25rem; }
+    .lg-brand small { font-size: .62rem; letter-spacing: .12em; }
+    .lg-brand strong { font-size: 1rem; }
+
+    .lg-title { margin-top: 1.05rem; font-size: clamp(2.1rem, 9vw, 2.9rem); }
+    .lg-subtitle { margin-top: .4rem; font-size: .92rem; letter-spacing: .03em; }
+    .lg-rule, .lg-lead, .lg-copy { display: none; }
+
+    /* ---- Kartu form: menimpa panel atas, tidak terpotong ---- */
+    .lg-stage { padding: 0 .85rem 1.25rem; place-items: start center; }
+    .lg-card { margin-top: -2.4rem; padding: 1.4rem 1.2rem 1.3rem; border-radius: 1.15rem; max-width: 480px; }
+    .lg-card-head { margin-bottom: 1rem; padding-bottom: .85rem; }
+    .lg-logo { height: 30px; }
+    .lg-heading h2 { font-size: 1.28rem; margin-bottom: .3rem; }
+    .lg-heading p { font-size: .86rem; margin-bottom: 1.1rem; }
+    .lg-card .alert { font-size: .85rem; margin-bottom: 1rem; }
+    .lg-card .form-label { font-size: .8rem; }
+    .lg-row { margin: .9rem 0 1.2rem; }
+    .lg-register { margin-top: 1.15rem; }
+    .lg-foot { padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+}
+
+/* Telepon: sembunyikan elemen pelengkap supaya form langsung terlihat */
+@media (max-width: 575.98px) {
+    .lg-topline, .lg-stats { display: none; }
+    .lg-hero-inner { padding-bottom: 3.4rem; }
+    .lg-blob.b1 { width: 180px; height: 180px; }
+    .lg-blob.b2 { width: 150px; height: 150px; }
+}
+
+/* Layar sangat sempit */
+@media (max-width: 359.98px) {
+    .lg-flight { display: none; }
+    .lg-title { font-size: 2rem; }
+    .lg-card { padding: 1.25rem 1rem 1.2rem; }
+    .lg-stage { padding-inline: .6rem; }
+}
+
+/* Tablet: isi tidak melebar berlebihan */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .lg-hero-inner { padding: calc(1.5rem + env(safe-area-inset-top)) 2rem 4rem; }
+    .lg-title { font-size: clamp(2.6rem, 7vw, 3.4rem); }
+    .lg-stats { max-width: 520px; margin-top: 1.25rem; }
+    .lg-card { padding: 1.75rem 1.75rem 1.6rem; }
+}
+
+/* HP posisi mendatar (tinggi layar pendek) */
+@media (max-width: 991.98px) and (max-height: 520px) {
+    .lg-hero-inner { padding-bottom: 3rem; }
+    .lg-brand, .lg-stats, .lg-subtitle { display: none; }
+    .lg-title { margin-top: .5rem; font-size: 1.9rem; }
+}
+
+/* Cadangan untuk browser lama yang belum mendukung overflow: clip */
+@supports not (overflow-x: clip) {
+    @media (max-width: 991.98px) {
+        .lg-main { overflow: hidden; }
+        .lg-card { margin-top: 0; }
+        .lg-hero-inner { padding-bottom: 2rem; }
+    }
+}

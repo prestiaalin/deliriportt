@@ -1,0 +1,140 @@
+/* =====================================================================
+   DELIRIPORT — Modern Premium Animated Dashboard UI
+   Hanya tampilan (CSS): animasi masuk, kaca (glassmorphism), hover, bayangan lembut.
+   Dimuat SETELAH deliriport.css dan theme.css. Tidak mengubah logika/fungsi apa pun.
+   ===================================================================== */
+:root {
+    --dp-ease: cubic-bezier(.22, 1, .36, 1);
+    --dp-shadow-sm: 0 1px 2px rgba(15,47,87,.04), 0 4px 10px -4px rgba(15,47,87,.06);
+    --dp-shadow-md: 0 1px 2px rgba(15,47,87,.04), 0 10px 24px -10px rgba(15,47,87,.12);
+    --dp-shadow-lg: 0 2px 4px rgba(15,47,87,.04), 0 18px 36px -14px rgba(15,47,87,.18);
+}
+html { scroll-behavior: smooth; }
+
+/* ---------- Keyframes ---------- */
+@keyframes dpRise  { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes dpFade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dpSlide { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes dpFloat { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes dpDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-22px, 18px, 0) scale(1.1); } }
+
+/* ---------- Animasi masuk saat halaman dibuka ---------- */
+/* "backwards": hanya berlaku sebelum/selama animasi, sehingga efek hover tetap bekerja sesudahnya */
+.dp-sidebar { animation: dpSlide .6s var(--dp-ease) backwards; }
+.dp-topbar  { animation: dpFade .6s ease backwards; }
+.dp-content > .alert,
+.dp-content > .card,
+.dp-content > form,
+.dp-content > .d-flex { animation: dpRise .65s var(--dp-ease) backwards; }
+
+/* Kartu: muncul bergantian (fade-in + slide-up) */
+.dp-content .card { animation: dpRise .65s var(--dp-ease) backwards; }
+.dp-content .row > *:nth-child(1) .card { animation-delay: .05s; }
+.dp-content .row > *:nth-child(2) .card { animation-delay: .12s; }
+.dp-content .row > *:nth-child(3) .card { animation-delay: .19s; }
+.dp-content .row > *:nth-child(4) .card { animation-delay: .26s; }
+.dp-content .row > *:nth-child(5) .card { animation-delay: .33s; }
+.dp-content .row > *:nth-child(n+6) .card { animation-delay: .4s; }
+.dp-content > .row:nth-of-type(2) { animation: none; }
+.dp-content > .card.welcome-card { animation-delay: 0s; }
+.dp-content > .row:nth-child(n+3) .card { animation-delay: .22s; }
+
+/* Baris tabel & item galeri masuk halus */
+.table > tbody > tr { animation: dpFade .5s ease backwards; }
+.table > tbody > tr:nth-child(1) { animation-delay: .12s; }
+.table > tbody > tr:nth-child(2) { animation-delay: .17s; }
+.table > tbody > tr:nth-child(3) { animation-delay: .22s; }
+.table > tbody > tr:nth-child(4) { animation-delay: .27s; }
+.table > tbody > tr:nth-child(n+5) { animation-delay: .32s; }
+.gallery-item { animation: dpRise .6s var(--dp-ease) backwards; }
+
+/* ---------- Bayangan lembut & kedalaman ---------- */
+.card { box-shadow: var(--dp-shadow-md); transition: box-shadow .3s ease, border-color .3s ease, transform .3s var(--dp-ease); }
+.card:hover { box-shadow: var(--dp-shadow-lg); }
+.table-card:hover { box-shadow: var(--dp-shadow-md); }       /* kartu tabel besar: tanpa efek berlebihan */
+
+.stat-card { transition: transform .3s var(--dp-ease), box-shadow .3s ease, border-color .3s ease; }
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15,47,87,.05), 0 22px 40px -16px rgba(15,47,87,.22); border-color: rgba(47,128,201,.35); }
+.stat-card .stat-icon { transition: transform .35s var(--dp-ease), box-shadow .3s ease; box-shadow: 0 6px 14px -6px rgba(15,47,87,.18); }
+.stat-card:hover .stat-icon { transform: scale(1.08) rotate(-4deg); }
+
+/* ---------- Elemen melayang (pelan & halus) ---------- */
+.stat-card .stat-icon { animation: dpFloat 5s ease-in-out infinite alternate; }
+.row > *:nth-child(2) .stat-card .stat-icon { animation-duration: 6s; animation-delay: -1.5s; }
+.row > *:nth-child(3) .stat-card .stat-icon { animation-duration: 5.5s; animation-delay: -3s; }
+.row > *:nth-child(4) .stat-card .stat-icon { animation-duration: 6.5s; animation-delay: -4.5s; }
+.stat-card:hover .stat-icon { animation-play-state: paused; }
+
+.welcome-card { position: relative; overflow: hidden; background: linear-gradient(120deg, #0f2f57 0%, #1b4f8c 100%); box-shadow: 0 2px 4px rgba(15,47,87,.1), 0 22px 44px -18px rgba(15,47,87,.5); }
+.welcome-card > .card-body { position: relative; z-index: 1; }
+.welcome-card::before, .welcome-card::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+.welcome-card::before { width: 260px; height: 260px; right: -70px; top: -110px; background: radial-gradient(circle, rgba(124,196,255,.38), transparent 70%); filter: blur(10px); animation: dpDrift 14s ease-in-out infinite alternate; }
+.welcome-card::after { width: 170px; height: 170px; right: 26%; bottom: -90px; background: radial-gradient(circle, rgba(201,161,74,.32), transparent 70%); filter: blur(8px); animation: dpDrift 18s ease-in-out infinite alternate-reverse; }
+.welcome-card .avatar-lg { animation: dpFloat 6s ease-in-out infinite alternate; box-shadow: 0 12px 28px -10px rgba(0,0,0,.5); }
+
+/* ---------- Glassmorphism ---------- */
+.dp-topbar { background: rgba(255,255,255,.72); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 1px 0 rgba(15,47,87,.04), 0 8px 24px -16px rgba(15,47,87,.18); }
+.welcome-card .chip { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); transition: background .25s ease, transform .25s var(--dp-ease); }
+.welcome-card .chip:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+.dropdown-menu { background: rgba(255,255,255,.88); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 18px 40px -14px rgba(15,47,87,.3) !important; animation: dpRise .25s var(--dp-ease) backwards; }
+.modal-backdrop.show { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.modal.fade .modal-dialog { transition: transform .35s var(--dp-ease), opacity .25s ease; }
+.dp-sidebar .brand-logo { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 18px -8px rgba(0,0,0,.5); transition: transform .35s var(--dp-ease); }
+.dp-sidebar .brand:hover .brand-logo { transform: rotate(-8deg) scale(1.06); }
+.dp-sidebar .nav-link.active { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 3px 0 0 var(--dp-gold), 0 8px 18px -10px rgba(0,0,0,.5); }
+
+/* ---------- Hover & transisi halus ---------- */
+.btn { transition: transform .25s var(--dp-ease), box-shadow .25s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+.btn:not(.btn-close):not(.disabled):not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgba(15,47,87,.4); }
+.btn:not(.btn-close):not(.disabled):not(:disabled):active { transform: translateY(0) scale(.985); box-shadow: none; }
+.btn-primary:not(:disabled):hover { box-shadow: 0 12px 22px -10px rgba(15,47,87,.55); }
+.btn-gold:not(:disabled):hover { box-shadow: 0 12px 22px -10px rgba(201,161,74,.65); }
+.btn-icon:hover { transform: translateY(-2px) scale(1.06); }
+.input-group .btn:hover, .btn-group .btn:hover { transform: none; box-shadow: none; }
+
+.dp-sidebar .nav-link { transition: background .2s ease, color .2s ease, transform .25s var(--dp-ease); }
+.dp-sidebar .nav-link:hover { transform: translateX(3px); }
+.dp-sidebar .nav-link i { transition: transform .3s var(--dp-ease); }
+.dp-sidebar .nav-link:hover i { transform: scale(1.15); }
+
+.form-control, .form-select, .input-group-text { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.form-control:hover:not(:focus):not(:disabled), .form-select:hover:not(:focus):not(:disabled) { border-color: #b9c8dc; }
+.table > tbody > tr { transition: background-color .2s ease; }
+.gallery-item { transition: transform .3s var(--dp-ease), box-shadow .3s ease; box-shadow: var(--dp-shadow-sm); }
+.gallery-item:hover { transform: translateY(-3px); box-shadow: var(--dp-shadow-lg); }
+.thumb { transition: transform .25s var(--dp-ease); }
+.thumb:hover { transform: translateY(-2px) scale(1.06); position: relative; z-index: 2; }
+.badge-status { transition: transform .2s ease; }
+.badge-status:hover { transform: scale(1.05); }
+.dropdown-item { transition: background-color .15s ease, padding-left .2s var(--dp-ease); }
+.dropdown-item:hover { padding-left: 1.2rem; }
+
+/* ---------- Mode gelap: kaca & bayangan menyesuaikan ---------- */
+html[data-bs-theme="dark"] .dp-topbar { background: rgba(17,29,46,.72); box-shadow: 0 1px 0 rgba(255,255,255,.04), 0 10px 26px -16px rgba(0,0,0,.7); }
+html[data-bs-theme="dark"] .dropdown-menu { background: rgba(17,29,46,.9); box-shadow: 0 18px 40px -14px rgba(0,0,0,.7) !important; }
+html[data-bs-theme="dark"] .card { box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -14px rgba(0,0,0,.6); }
+html[data-bs-theme="dark"] .card:hover { box-shadow: 0 2px 4px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.75); }
+html[data-bs-theme="dark"] .stat-card:hover { border-color: rgba(124,196,255,.35); box-shadow: 0 2px 4px rgba(0,0,0,.4), 0 22px 40px -16px rgba(0,0,0,.8); }
+html[data-bs-theme="dark"] .form-control:hover:not(:focus):not(:disabled), html[data-bs-theme="dark"] .form-select:hover:not(:focus):not(:disabled) { border-color: #3d5575; }
+html[data-bs-theme="dark"] .gallery-item { box-shadow: 0 6px 16px -8px rgba(0,0,0,.6); }
+html[data-bs-theme="dark"] .welcome-card { box-shadow: 0 2px 4px rgba(0,0,0,.4), 0 24px 48px -20px rgba(0,0,0,.8); }
+
+/* ---------- Layar kecil: ringankan efek ---------- */
+@media (max-width: 991.98px) {
+    .dp-sidebar { animation: none; }
+    .dp-topbar { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .welcome-card::before { width: 180px; height: 180px; }
+    .stat-card:hover { transform: none; }
+}
+@media (hover: none) {
+    .btn:not(.btn-close):hover, .stat-card:hover, .gallery-item:hover, .dp-sidebar .nav-link:hover { transform: none; box-shadow: none; }
+}
+
+/* ---------- Hormati preferensi "kurangi gerakan" & cetak ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+    *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+}

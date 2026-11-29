@@ -1,0 +1,133 @@
+/* =====================================================================
+   DELIRIPORT — Pengalih tema Terang / Gelap
+   Dimuat SETELAH deliriport.css. Mode gelap aktif bila <html data-bs-theme="dark">.
+   ===================================================================== */
+
+/* ---------- Tombol pengalih tema (pojok bawah sidebar, dekat "Keluar") ---------- */
+.dp-theme-toggle {
+    position: relative; flex-shrink: 0;
+    width: 58px; height: 28px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: space-between;
+    border-radius: 2rem; border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08); color: #9fb3cc; font-size: .72rem;
+    cursor: pointer; transition: background .2s, border-color .2s;
+}
+.dp-theme-toggle:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.32); }
+.dp-theme-toggle:focus-visible { outline: 2px solid var(--dp-sky); outline-offset: 2px; }
+.dp-theme-toggle .knob {
+    position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: .68rem;
+    background: var(--dp-gold); color: #2b2208; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1), background .2s, color .2s;
+}
+.dp-theme-toggle .k-moon { display: none; }
+html[data-bs-theme="dark"] .dp-theme-toggle .knob { transform: translateX(30px); background: var(--dp-sky); color: #0a2140; }
+html[data-bs-theme="dark"] .dp-theme-toggle .k-sun { display: none; }
+html[data-bs-theme="dark"] .dp-theme-toggle .k-moon { display: block; }
+.dp-sidebar .sidebar-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.dp-sidebar .sidebar-foot .foot-text { min-width: 0; }
+
+/* =====================================================================
+   MODE GELAP
+   ===================================================================== */
+html[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --dp-bg: #0b1522;
+    --dp-surface: #111d2e;
+    --dp-surface-2: #16253a;
+    --dp-border: #22334b;
+    --dp-muted: #94a3b8;
+    --dp-ink: #dbe5f1;
+
+    --bs-body-bg: #0b1522;
+    --bs-body-color: #dbe5f1;
+    --bs-border-color: #22334b;
+    --bs-link-color: #7cc4ff;
+    --bs-link-color-rgb: 124, 196, 255;
+    --bs-link-hover-color: #a9d8ff;
+}
+
+/* Judul & teks */
+html[data-bs-theme="dark"] h1, html[data-bs-theme="dark"] h2, html[data-bs-theme="dark"] h3,
+html[data-bs-theme="dark"] h4, html[data-bs-theme="dark"] h5, html[data-bs-theme="dark"] h6 { color: #f1f5f9; }
+html[data-bs-theme="dark"] .text-navy { color: #7cc4ff !important; }
+html[data-bs-theme="dark"] .text-dark { color: #e8eef7 !important; }
+html[data-bs-theme="dark"] .bg-white { background-color: var(--dp-surface) !important; }
+html[data-bs-theme="dark"] .form-label { color: #b9c6d8; }
+html[data-bs-theme="dark"] .small-label { color: #8ea1ba; }
+html[data-bs-theme="dark"] .detail-list dd { color: #dbe5f1; }
+
+/* Sidebar sedikit lebih gelap agar serasi */
+html[data-bs-theme="dark"] .dp-sidebar { background: linear-gradient(185deg, #0d2747 0%, #08182f 100%); border-right: 1px solid rgba(255,255,255,.05); }
+
+/* Topbar, footer, kartu */
+html[data-bs-theme="dark"] .dp-topbar { background: rgba(17,29,46,.92); }
+html[data-bs-theme="dark"] .dp-footer { background: var(--dp-surface); }
+html[data-bs-theme="dark"] .card { --bs-card-bg: var(--dp-surface); background: var(--dp-surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+html[data-bs-theme="dark"] .card-header { background: var(--dp-surface); }
+html[data-bs-theme="dark"] .card-footer { background: var(--dp-surface) !important; border-color: var(--dp-border); }
+html[data-bs-theme="dark"] .stat-card:hover { box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+html[data-bs-theme="dark"] .stat-card .stat-value { color: #f1f5f9; }
+
+/* Tombol */
+html[data-bs-theme="dark"] .btn-light { --bs-btn-bg: #1b2a40; --bs-btn-border-color: #1b2a40; --bs-btn-color: #cfe0f5; --bs-btn-hover-bg: #243652; --bs-btn-hover-border-color: #243652; --bs-btn-hover-color: #fff; --bs-btn-active-bg: #2b4062; --bs-btn-active-color: #fff; }
+html[data-bs-theme="dark"] .btn-primary { --bs-btn-bg: #2b6cb0; --bs-btn-border-color: #2b6cb0; --bs-btn-hover-bg: #3a7bc4; --bs-btn-hover-border-color: #3a7bc4; --bs-btn-active-bg: #1f5a99; --bs-btn-active-border-color: #1f5a99; --bs-btn-disabled-bg: #2b6cb0; --bs-btn-disabled-border-color: #2b6cb0; }
+html[data-bs-theme="dark"] .btn-outline-primary { --bs-btn-color: #7cc4ff; --bs-btn-border-color: #35506f; --bs-btn-hover-bg: #2b6cb0; --bs-btn-hover-border-color: #2b6cb0; --bs-btn-hover-color: #fff; --bs-btn-active-bg: #1f5a99; }
+
+/* Form */
+html[data-bs-theme="dark"] .form-control, html[data-bs-theme="dark"] .form-select { background-color: #0f1a2a; border-color: #2a3d57; color: #dbe5f1; }
+html[data-bs-theme="dark"] .form-control:focus, html[data-bs-theme="dark"] .form-select:focus { background-color: #0f1a2a; border-color: var(--dp-blue); box-shadow: 0 0 0 .2rem rgba(47,128,201,.25); }
+html[data-bs-theme="dark"] .form-control::placeholder { color: #667a93; }
+html[data-bs-theme="dark"] .form-control:disabled, html[data-bs-theme="dark"] .form-select:disabled { background-color: #131f31; color: #7f93ab; }
+html[data-bs-theme="dark"] .input-group-text { background: #14233a; border-color: #2a3d57; color: #94a3b8; }
+html[data-bs-theme="dark"] .form-check-input { background-color: #0f1a2a; border-color: #3a4f6c; }
+html[data-bs-theme="dark"] .form-check-input:checked { background-color: #2b6cb0; border-color: #2b6cb0; }
+html[data-bs-theme="dark"] .drop-zone { background: #0f1a2a; border-color: #2f4561; }
+html[data-bs-theme="dark"] .drop-zone:hover, html[data-bs-theme="dark"] .drop-zone.dragover { background: #122238; border-color: var(--dp-blue); }
+
+/* Tabel */
+html[data-bs-theme="dark"] .table { --bs-table-bg: transparent; --bs-table-color: #dbe5f1; --bs-table-hover-bg: var(--dp-surface-2); --bs-table-hover-color: #fff; --bs-table-border-color: #1e2f47; }
+html[data-bs-theme="dark"] .table > thead th { background: #14233a; color: #b6c6da; border-bottom-color: var(--dp-border); }
+html[data-bs-theme="dark"] .table > tbody td { border-color: #1e2f47; }
+html[data-bs-theme="dark"] .code-pill { background: #1a2a42; color: #9fd0ff; }
+
+/* Badge status */
+html[data-bs-theme="dark"] .badge-status.st-success { background: rgba(46,157,106,.18); color: #6fd8a6; }
+html[data-bs-theme="dark"] .badge-status.st-info { background: rgba(47,128,201,.22); color: #8cc8ff; }
+html[data-bs-theme="dark"] .badge-status.st-warning { background: rgba(201,161,74,.2); color: #f0cf85; }
+html[data-bs-theme="dark"] .badge-status.st-danger { background: rgba(214,69,69,.2); color: #ff9b9b; }
+html[data-bs-theme="dark"] .badge-status.st-secondary { background: rgba(148,163,184,.16); color: #b9c6d8; }
+html[data-bs-theme="dark"] .text-bg-light { background-color: #1b2a40 !important; color: #cfe0f5 !important; }
+
+/* Ikon kartu statistik */
+html[data-bs-theme="dark"] .tone-navy .stat-icon { background: #1a2c47; color: #8cc8ff; }
+html[data-bs-theme="dark"] .tone-blue .stat-icon { background: #153250; color: #7cc4ff; }
+html[data-bs-theme="dark"] .tone-green .stat-icon { background: #143a2c; color: #6fd8a6; }
+html[data-bs-theme="dark"] .tone-gold .stat-icon { background: #3a2f14; color: #f0cf85; }
+
+/* Alert */
+html[data-bs-theme="dark"] .alert-success { background: rgba(46,157,106,.16); color: #7fe0b0; }
+html[data-bs-theme="dark"] .alert-danger { background: rgba(214,69,69,.16); color: #ff9b9b; }
+html[data-bs-theme="dark"] .alert-warning { background: rgba(201,161,74,.16); color: #f0cf85; }
+html[data-bs-theme="dark"] .alert-info { background: rgba(47,128,201,.18); color: #8cc8ff; }
+
+/* Foto, galeri, timeline, kosong */
+html[data-bs-theme="dark"] .thumb { border-color: var(--dp-surface); }
+html[data-bs-theme="dark"] .gallery-item { background: #14233a; }
+html[data-bs-theme="dark"] .preview-grid .pv { background: #0f1a2a; }
+html[data-bs-theme="dark"] .timeline li::before { background: var(--dp-border); }
+html[data-bs-theme="dark"] .timeline li::after { background: var(--dp-surface); }
+html[data-bs-theme="dark"] .empty-state i { color: #4a607d; }
+
+/* Pagination */
+html[data-bs-theme="dark"] .pagination { --bs-pagination-color: #7cc4ff; --bs-pagination-bg: var(--dp-surface); --bs-pagination-border-color: var(--dp-border); --bs-pagination-hover-bg: var(--dp-surface-2); --bs-pagination-hover-color: #a9d8ff; --bs-pagination-active-bg: #2b6cb0; --bs-pagination-active-border-color: #2b6cb0; --bs-pagination-disabled-bg: #0f1a2a; --bs-pagination-disabled-border-color: var(--dp-border); }
+
+/* Dropdown & modal */
+html[data-bs-theme="dark"] .dropdown-menu { --bs-dropdown-bg: var(--dp-surface); --bs-dropdown-border-color: var(--dp-border); --bs-dropdown-link-hover-bg: var(--dp-surface-2); }
+html[data-bs-theme="dark"] .modal { --bs-modal-bg: var(--dp-surface); --bs-modal-border-color: var(--dp-border); --bs-modal-header-border-color: var(--dp-border); --bs-modal-footer-border-color: var(--dp-border); }
+
+/* Transisi halus saat berganti tema (tidak memengaruhi animasi lain) */
+html.dp-theme-anim, html.dp-theme-anim body, html.dp-theme-anim .card, html.dp-theme-anim .dp-topbar,
+html.dp-theme-anim .dp-footer, html.dp-theme-anim .table > thead th, html.dp-theme-anim .form-control {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
